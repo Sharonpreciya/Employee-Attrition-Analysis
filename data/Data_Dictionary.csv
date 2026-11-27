@@ -1,0 +1,44 @@
+Column_Name,Source,Raw_Data_Type,Statistical_Classification,Unique_Values,Missing_Count,Min_Max_or_Categories,Cleaning_Action,Business_Description
+Age,Raw,Integer,Numerical (Discrete),43,0,18 to 60,Retained + Binned (AgeGroup),Employee age in years
+Attrition,Raw,String,Categorical (Nominal - Target),2,0,"No (1233), Yes (237)",Retained + Binary AttritionFlag (0/1),Whether the employee left the company (Target variable)
+BusinessTravel,Raw,String,Categorical (Ordinal),3,0,"Non-Travel, Travel_Rarely, Travel_Frequently",Retained,Frequency of business travel required
+DailyRate,Raw,Integer,Numerical (Continuous/Discrete),886,0,102 to 1499,Retained,Daily compensation rate (internal metric)
+Department,Raw,String,Categorical (Nominal),3,0,"Research & Development, Sales, Human Resources",Retained,Organizational department of the employee
+DistanceFromHome,Raw,Integer,Numerical (Discrete),29,0,1 to 29,Retained + Binned (DistanceBand),Commute distance from home to office (in miles/km)
+Education,Raw,Integer (Encoded),Categorical (Ordinal),5,0,"1=Below College, 2=College, 3=Bachelor, 4=Master, 5=Doctor",Retained + Decoded (EducationLabel),Highest formal education level attained
+EducationField,Raw,String,Categorical (Nominal),6,0,"Life Sciences, Medical, Marketing, Technical Degree, Human Resources, Other",Retained,Academic field of study
+EmployeeCount,Raw,Integer,Constant (Zero Variance),1,0,Always 1,DROPPED,Constant value 1 across all records (no analytical value)
+EmployeeNumber,Raw,Integer,Identifier (Primary Key),1470,0,1 to 2068,Retained as ID (excluded from stats),Unique employee identification number
+EnvironmentSatisfaction,Raw,Integer (Encoded),Categorical (Ordinal),4,0,"1=Low, 2=Medium, 3=High, 4=Very High",Retained + Decoded (EnvironmentSatisfactionLabel),Survey rating of workplace environment satisfaction
+Gender,Raw,String,Categorical (Nominal),2,0,"Male (882), Female (588)",Retained,Employee gender
+HourlyRate,Raw,Integer,Numerical (Discrete),71,0,30 to 100,Retained,Hourly pay rate
+JobInvolvement,Raw,Integer (Encoded),Categorical (Ordinal),4,0,"1=Low, 2=Medium, 3=High, 4=Very High",Retained + Decoded (JobInvolvementLabel),Self-reported level of job involvement
+JobLevel,Raw,Integer (Encoded),Categorical (Ordinal),5,0,"1=Entry, 2=Junior/Mid, 3=Senior, 4=Manager/Lead, 5=Executive",Retained + Decoded (JobLevelLabel),Hierarchical job grade level within company
+JobRole,Raw,String,Categorical (Nominal),9,0,"Sales Executive, Research Scientist, Lab Tech, etc.",Retained,Specific job role title
+JobSatisfaction,Raw,Integer (Encoded),Categorical (Ordinal),4,0,"1=Low, 2=Medium, 3=High, 4=Very High",Retained + Decoded (JobSatisfactionLabel),Survey rating of overall job satisfaction
+MaritalStatus,Raw,String,Categorical (Nominal),3,0,"Married, Single, Divorced",Retained,Employee marital status
+MonthlyIncome,Raw,Integer,Numerical (Continuous),1349,0,1009 to 19999,Retained + Binned (IncomeBand),Monthly gross salary in USD
+MonthlyRate,Raw,Integer,Numerical (Continuous),1427,0,2094 to 26999,Retained,Monthly billing/internal rate
+NumCompaniesWorked,Raw,Integer,Numerical (Discrete),10,0,0 to 9,Retained,Number of previous employers worked for
+Over18,Raw,String,Constant (Zero Variance),1,0,Always Y,DROPPED,Constant indicator confirming age >= 18
+OverTime,Raw,String,Categorical (Nominal - Binary),2,0,"No (1054), Yes (416)",Retained + Binary OverTimeFlag (0/1),Whether the employee works overtime
+PercentSalaryHike,Raw,Integer,Numerical (Discrete),15,0,11 to 25,Retained,Percentage salary increase in last review cycle
+PerformanceRating,Raw,Integer (Encoded),Categorical (Ordinal),2,0,"3=Excellent (1244), 4=Outstanding (226)",Retained + Decoded (PerformanceLabel),Annual performance evaluation score (scale 1-4; only 3-4 present)
+RelationshipSatisfaction,Raw,Integer (Encoded),Categorical (Ordinal),4,0,"1=Low, 2=Medium, 3=High, 4=Very High",Retained + Decoded (RelationshipSatisfactionLabel),Survey rating of workplace relationship satisfaction
+StandardHours,Raw,Integer,Constant (Zero Variance),1,0,Always 80,DROPPED,Constant standard working hours (80 across all rows)
+StockOptionLevel,Raw,Integer (Encoded),Categorical (Ordinal),4,0,"0=None, 1=Low, 2=Medium, 3=High",Retained + Decoded (StockOptionLabel),Employee stock option grant tier
+TotalWorkingYears,Raw,Integer,Numerical (Discrete),40,0,0 to 40,Retained,Total cumulative years of professional experience
+TrainingTimesLastYear,Raw,Integer,Numerical (Discrete),7,0,0 to 6,Retained,Number of training sessions attended last year
+WorkLifeBalance,Raw,Integer (Encoded),Categorical (Ordinal),4,0,"1=Bad, 2=Good, 3=Better, 4=Best",Retained + Decoded (WorkLifeBalanceLabel),Survey rating of perceived work-life balance
+YearsAtCompany,Raw,Integer,Numerical (Discrete),37,0,0 to 40,Retained + Binned (TenureBand),Total years employed at the current company
+YearsInCurrentRole,Raw,Integer,Numerical (Discrete),19,0,0 to 18,Retained,Years spent in the current job role
+YearsSinceLastPromotion,Raw,Integer,Numerical (Discrete),16,0,0 to 15,Retained + Binned (PromotionWaitBand),Years elapsed since last promotion
+YearsWithCurrManager,Raw,Integer,Numerical (Discrete),18,0,0 to 17,Retained,Years spent reporting to current manager
+AttritionFlag,Engineered,Integer,Numerical/Binary,2,0,"0=No, 1=Yes",Derived from Attrition,Numeric encoding of Attrition for KPI calculations
+OverTimeFlag,Engineered,Integer,Numerical/Binary,2,0,"0=No, 1=Yes",Derived from OverTime,Numeric encoding of OverTime
+AgeGroup,Engineered,String,Categorical (Ordinal),5,0,"18-25, 26-35, 36-45, 46-55, 56+",Derived from Age,Age bracket for demographic segmentation
+IncomeBand,Engineered,String,Categorical (Ordinal),5,0,"< $3k, $3k-$6k, $6k-$10k, $10k-$15k, $15k+",Derived from MonthlyIncome,Salary bracket for compensation segmentation
+TenureBand,Engineered,String,Categorical (Ordinal),5,0,"0-1 yrs, 2-3 yrs, 4-5 yrs, 6-10 yrs, 11+ yrs",Derived from YearsAtCompany,Company tenure bracket
+DistanceBand,Engineered,String,Categorical (Ordinal),4,0,"1-5 km, 6-10 km, 11-20 km, 21+ km",Derived from DistanceFromHome,Commute distance bracket
+PromotionWaitBand,Engineered,String,Categorical (Ordinal),4,0,"0 yrs, 1-2 yrs, 3-5 yrs, 6+ yrs",Derived from YearsSinceLastPromotion,Years since last promotion bracket
+
